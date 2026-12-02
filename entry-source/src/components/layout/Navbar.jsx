@@ -3,7 +3,7 @@ const Navbar = () => {
     <header className="fixed top-0 left-0 w-full z-50 bg-black/30 backdrop-blur-sm py-4 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto flex justify-between items-center gap-4">
         <div className="flex items-center gap-3">
-          <img src="/assets/images/react-icon.png" alt="AstroCademiX logo" className="h-8 w-8" />
+          <img src="/favicon.svg" alt="" width="32" height="32" className="h-8 w-8" />
           <span className="text-white font-semibold text-lg tracking-wide">AstroCademiX</span>
         </div>
 

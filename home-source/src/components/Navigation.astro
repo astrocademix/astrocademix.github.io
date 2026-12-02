@@ -8,7 +8,10 @@ const relativePath = currentPath.replace(base.slice(0, -1), '') || '/';
 
 <nav class="nav">
   <div class="nav-container">
-    <a href={base} class="logo">AstroCademiX</a>
+    <a href={base} class="logo">
+      <img src={`${base}favicon.svg`} alt="" width="32" height="32" />
+      AstroCademiX
+    </a>
 
     <div class="nav-links">
       <a href={base} class:list={['nav-link', { active: relativePath === '/' }]}>
@@ -75,6 +78,9 @@ const relativePath = currentPath.replace(base.slice(0, -1), '') || '/';
   }
 
   .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     font-family: var(--font-heading);
     font-size: 1.25rem;
     font-weight: 700;

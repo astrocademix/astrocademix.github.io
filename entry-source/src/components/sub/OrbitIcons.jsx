@@ -64,6 +64,13 @@ const icons = [
 const OrbitIcons = () => {
   return (
     <div className="relative w-48 h-48">
+      <img
+        src="/assets/images/astrocademix-logo.svg"
+        alt=""
+        width="1536"
+        height="1024"
+        className="absolute inset-0 m-auto h-36 w-36 rounded-full bg-white object-cover p-2"
+      />
       <div className="absolute w-full h-full animate-spin-slow">
         {icons.map((item, index) => {
           const angle = (360 / icons.length) * index;
