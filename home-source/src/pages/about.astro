@@ -1,237 +1,41 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ThreeBackground from '../components/ThreeBackground.astro';
-import Navigation from '../components/Navigation.astro';
-
-const base = import.meta.env.BASE_URL;
+import Arrow from '../components/Arrow.astro';
+import { base } from '../lib/club';
 ---
-
-<BaseLayout title="About - AstroCademiX" description="About us and our work">
-  <ThreeBackground />
-  <Navigation />
-
-  <main class="about-page">
-    <div class="container">
-      <h1 class="page-title">About Us</h1>
-
-      <div class="content-grid">
-        <section class="content-section intro-section">
-          <h2>Hello, We're AstroCademiX</h2>
-          <p>
-            AstroCademiX is a club for people curious about the universe and the methods we use to understand it.
-          </p>
-          <p>
-            Our members work across astrophysics, interpretable machine learning, simulations, and data-driven discovery.
-          </p>
-        </section>
-
-        <section class="content-section">
-          <h2>What We Explore</h2>
-          <p>Our interests include astrophysics, exoplanets, magnetohydrodynamic simulation, machine learning, and open computational tools. Explore the members page to learn about each person's work.</p>
-        </section>
-
-        <section class="content-section cta-section">
-          <h2>Let's Connect</h2>
-          <p>
-          Interested in working together or discussing?
-          </p>
-          <p>
-          Email us at <a href="mailto:astrocademix@gmail.com">astrocademix@gmail.com</a>.
-          </p>
-          <p></p>
-          <div class="contact-buttons">
-            <a href={`${base}members`} class="btn btn-primary">
-              Meet Our Members
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-            <a href={`${base}blog`} class="btn btn-secondary">Read Our Thinking</a>
-          </div>
-        </section>
+<BaseLayout title="About | AstroCademiX" description="Learn about our club for data-driven discovery and the ideas behind the AstroCademiX symbol.">
+  <section class="wrap subpage about">
+    <div class="story">
+      <h1>About us</h1>
+      <p class="lead">AstroCademiX is a club for people curious about the universe and the methods we use to understand it.</p>
+      <p>Our members study topics ranging from eruptions on the Sun to the evolution of the universe. We use simulations to explore physical processes and interpretable machine learning to understand patterns in astronomical data.</p>
+      <p>We also share an interest in open computational tools and collaboration across disciplines.</p>
+      <div class="links">
+        <a class="button" href={base + 'members/'}>Meet the team <Arrow /></a>
+        <a class="text-link" href={base + 'blog/'}>Read the blog <Arrow /></a>
       </div>
     </div>
-  </main>
+    <div class="symbol">
+      <img src={base + 'images/mark.svg'} alt="AstroCademiX" width="300" height="214" />
+      <h2>Our symbol</h2>
+      <p>The loop and its lower stroke form a lowercase <em>a</em>. The left arc traces a <em>c</em>, and the two crossing strokes on the right form an <em>x</em>.</p>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .about-page {
-    min-height: 100vh;
-    padding: calc(var(--nav-height) + 2rem) 2rem 5rem;
-  }
-
-  .container {
-    max-width: 900px;
-    margin: 0 auto;
-  }
-
-  .page-title {
-    font-family: var(--font-heading);
-    font-size: clamp(2.5rem, 8vw, 4rem);
-    font-weight: 700;
-    text-align: center;
-    margin-bottom: 3rem;
-    color: var(--color-text);
-  }
-
-  .content-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  .content-section {
-    background: var(--color-bg-card);
-    border: 1px solid var(--color-border);
-    border-radius: 1rem;
-    padding: 2rem;
-  }
-
-  .content-section h2 {
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-    color: var(--color-primary);
-  }
-
-  .content-section p {
-    line-height: 1.7;
-    color: var(--color-text-dim);
-    margin-bottom: 1rem;
-  }
-
-  .content-section p:last-of-type {
-    margin-bottom: 0;
-  }
-
-  .what-i-do-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem;
-    margin-top: 1.5rem;
-  }
-
-  .service-card {
-    padding: 1.25rem;
-    background: rgba(59, 130, 246, 0.05);
-    border-radius: 0.75rem;
-    border: 1px solid var(--color-border);
-    transition: all 0.2s ease;
-    cursor: pointer;
-  }
-
-  .service-card:hover {
-    border-color: var(--color-primary);
-    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.1);
-  }
-
-  .service-icon {
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(59, 130, 246, 0.1);
-    border-radius: 0.5rem;
-    margin-bottom: 1rem;
-    color: var(--color-primary);
-  }
-
-  .service-card h3 {
-    font-family: var(--font-heading);
-    font-size: 1rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-    color: var(--color-text);
-  }
-
-  .service-card p {
-    font-size: 0.875rem;
-    color: var(--color-text-dim);
-    margin: 0;
-    line-height: 1.5;
-  }
-
-  .cta-section {
-    text-align: center;
-  }
-
-  .cta-section p {
-    margin-bottom: 1.5rem;
-  }
-
-  .contact-buttons {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.875rem 1.75rem;
-    font-size: 1rem;
-    font-weight: 600;
-    font-family: var(--font-body);
-    text-decoration: none;
-    border: none;
-    border-radius: 0.5rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .btn-primary {
-    background: var(--color-primary);
-    color: white;
-    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
-  }
-
-  .btn-primary:hover {
-    background: #2563EB;
-    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
-  }
-
-  .btn-primary svg {
-    transition: transform 0.2s ease;
-  }
-
-  .btn-primary:hover svg {
-    transform: translateX(4px);
-  }
-
-  .btn-secondary {
-    background: transparent;
-    color: var(--color-text);
-    border: 1px solid var(--color-border);
-  }
-
-  .btn-secondary:hover {
-    background: rgba(59, 130, 246, 0.1);
-    border-color: var(--color-primary);
-  }
-
-  @media (max-width: 768px) {
-    .about-page {
-      padding-top: calc(var(--nav-height) + 1rem);
-    }
-
-    .what-i-do-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .contact-buttons {
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .btn {
-      width: 100%;
-      max-width: 280px;
-      justify-content: center;
-    }
+  .about { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(64px,9vw,150px); padding-top: calc(var(--nav) + 10svh); }
+  .lead { margin-top: 30px; font-size: clamp(22px,1.8vw,26px); color: var(--ink); line-height: 1.38; }
+  p:not(.lead) { font-size: clamp(17px,1.25vw,19px); line-height: 1.65; color: var(--muted); margin-top: 24px; text-wrap: pretty; }
+  .links { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; margin-top: 36px; }
+  .symbol { text-align: center; position: relative; isolation: isolate; }
+  .symbol img { width: min(47%,215px); margin: 0 auto 52px; filter: var(--mark-filter); }
+  .symbol h2 { font-size: clamp(26px,2vw,34px); }
+  .symbol p:not(.lead) { font-size: 17px; max-width: 39ch; margin: 14px auto 0; text-wrap: balance; }
+  em { color: var(--accent); }
+  @media (max-width: 860px) {
+    .about { grid-template-columns: 1fr; padding-top: calc(var(--nav) + 48px); }
+    .symbol { border-top: 1px solid var(--rule); padding-top: 56px; }
+    .symbol img { width: 45%; max-width: 190px; margin-bottom: 28px; }
   }
 </style>

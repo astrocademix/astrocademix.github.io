@@ -1,0 +1,16 @@
+---
+import { base } from '../lib/club';
+const blog = base + 'blog/';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <meta http-equiv="refresh" content={'0;url=' + blog} />
+    <link rel="canonical" href={new URL(blog, Astro.site)} />
+    <title>Blog | AstroCademiX</title>
+  </head>
+  <body><a href={blog}>Visit the AstroCademiX blog</a></body>
+</html>

@@ -1,37 +1,88 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-html {
-  scroll-behavior: smooth;
+@font-face {
+  font-family: "Host Grotesk";
+  src: url("/fonts/host-grotesk-latin.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
 }
 
-@keyframes spin-slow {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
+:root {
+  color-scheme: dark;
+  background: #060711;
+  color: #fdfdff;
+  font: 400 1rem/1.5 "Host Grotesk", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-.animate-spin-slow {
-  animation: spin-slow 40s linear infinite;
+body, h1 { margin: 0; }
+.entrance {
+  --sun: 72%;
+  min-height: 100vh;
+  min-height: 100svh;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  background: url("/assets/images/orbital-dawn.webp") center var(--sun) / cover;
 }
+.layer, .entrance::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.entrance::after {
+  content: "";
+  background: radial-gradient(ellipse 32% 12% at 50% var(--sun), #ffbed848, transparent 85%);
+  mix-blend-mode: screen;
+}
+.identity {
+  display: grid;
+  justify-items: center;
+  gap: clamp(28px, 5.6svh, 60px);
+  padding: 24px 0 calc(24px + 17svh);
+}
+.identity img {
+  display: block;
+  width: min(53vw, 37svh, 380px);
+  height: auto;
+  filter: drop-shadow(0 0 30px #a478ff35);
+}
+.enter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(48px, 6.3svh, 58px);
+  min-width: clamp(144px, 11vw, 172px);
+  gap: 22px;
+  border-radius: 999px;
+  background: #fafaff;
+  color: #0b0b19;
+  font-size: 17px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 240ms, box-shadow 300ms;
+}
+.enter svg { font-size: 21px; transition: transform 240ms; }
+.enter:hover { transform: translateY(-2px); box-shadow: 0 0 36px #ad99ff59; }
+.enter:hover svg { transform: translateX(4px); }
+.enter:active { transform: scale(0.97); }
+.enter:focus-visible { outline: 2px solid #e3dcff; outline-offset: 6px; }
 
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+@media (max-aspect-ratio: 4/5) {
+  .entrance { --sun: 74%; background-image: url("/assets/images/orbital-dawn-portrait.webp"); }
 }
-.animate-slideIn {
-  animation: slideIn 0.3s ease-out;
+@media (max-height: 460px) {
+  .identity { gap: 20px; padding-bottom: calc(24px + 18svh); }
+  .enter { min-width: 130px; height: 44px; font-size: 16px; }
 }
-
-body {
-  @apply bg-black text-white;
+@media (prefers-reduced-motion: no-preference) {
+  .identity h1 { animation: rise 900ms cubic-bezier(.2,.7,.25,1); }
+  .enter { animation: rise 750ms 140ms cubic-bezier(.2,.7,.25,1) backwards; }
+  .entrance::after { animation: dawn 4s ease-out; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes dawn { from { opacity: 0.05; } }
+@media (prefers-reduced-motion: reduce) {
+  .enter, .enter svg { transition: none; }
 }

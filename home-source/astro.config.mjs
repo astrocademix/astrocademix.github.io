@@ -7,5 +7,5 @@ export default defineConfig({
   site: 'https://astrocademix.github.io',
   base: '/home',
   trailingSlash: 'always',
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap({ filter: url => !url.endsWith('/home/research/') })],
 });

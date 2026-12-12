@@ -1,93 +1,49 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ThreeBackground from '../../components/ThreeBackground.astro';
-import Navigation from '../../components/Navigation.astro';
 import BlogCard from '../../components/BlogCard.astro';
+import Arrow from '../../components/Arrow.astro';
+import { base } from '../../lib/club';
+import { getPosts } from '../../lib/posts';
+import '../../styles/collections.css';
 
-const allBlogPosts = await getCollection('blog');
-const sortedPosts = allBlogPosts.sort((a, b) =>
-  b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
+const posts = await getPosts();
 ---
-
-<BaseLayout
-  title="Blog - AstroCademiX"
-  description="Notes and updates from AstroCademiX"
->
-  <ThreeBackground />
-  <Navigation />
-
-  <main class="blog-page">
-    <div class="container">
-      <header class="blog-header">
-        <h1 class="page-title">Blog</h1>
-        <p class="page-subtitle">
-          Research notes and ideas from our community.
-        </p>
-      </header>
-
-      {sortedPosts.length === 0 && <p class="empty-state">New articles are on the way. In the meantime, meet our members and explore our projects.</p>}
-      <div class="blog-grid">
-        {sortedPosts.map((post) => (
-          <BlogCard
-            title={post.data.title}
-            description={post.data.description}
-            pubDate={post.data.pubDate}
-            slug={post.id}
-            tags={post.data.tags}
-          />
-        ))}
+<BaseLayout title="Blog | AstroCademiX" description="Research notes, tutorials and essays by members of AstroCademiX.">
+  <section class:list={['wrap', 'subpage', 'archive', { empty: !posts.length }]}>
+    <header>
+      <div>
+        <h1>Blog</h1>
+        <p class="lead">Research notes, tutorials and essays by members of AstroCademiX.</p>
+        {!posts.length && (
+          <div class="notice">
+            <p>No posts yet.</p>
+            <a class="text-link" href={base + 'members/'}>Meet the team <Arrow /></a>
+          </div>
+        )}
       </div>
-    </div>
-  </main>
+      <img class="sky-illustration" src={base + 'images/rings.webp'} alt="" width="1080" height="720" />
+    </header>
+    {posts.length > 0 && (
+      <div class="archive-list">
+        {posts.map(post => <BlogCard post={post} />)}
+      </div>
+    )}
+  </section>
 </BaseLayout>
 
 <style>
-  .blog-page {
-    min-height: 100vh;
-    padding: calc(var(--nav-height) + 2rem) 2rem 5rem;
-  }
-
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .blog-header {
-    text-align: center;
-    margin-bottom: 3rem;
-  }
-
-  .page-title {
-    font-family: var(--font-heading);
-    font-size: clamp(2.5rem, 8vw, 4rem);
-    font-weight: 700;
-    margin-bottom: 0.75rem;
-    color: var(--color-text);
-  }
-
-  .page-subtitle {
-    font-size: 1.1rem;
-    color: var(--color-text-dim);
-    max-width: 500px;
-    margin: 0 auto;
-  }
-
-  .empty-state { text-align: center; color: var(--color-text-dim); line-height: 1.7; }
-  .blog-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1.5rem;
-  }
-
-  @media (max-width: 768px) {
-    .blog-page {
-      padding-top: calc(var(--nav-height) + 1rem);
-    }
-
-    .blog-grid {
-      grid-template-columns: 1fr;
-    }
+  header { display: grid; align-items: center; gap: 6%; grid-template-columns: 1fr min(26%, 245px); }
+  .lead { margin-top: 20px; }
+  .empty { margin-block: auto; }
+  .empty header { grid-template-columns: 1fr 1fr; }
+  .empty .lead { font-size: clamp(20px,1.8vw,26px); line-height: 1.42; color: var(--ink); text-wrap: pretty; max-width: 37ch; }
+  .notice { margin-top: 28px; color: var(--muted); font-size: 17px; }
+  .notice a { margin-top: 14px; }
+  .sky-illustration { width: 100%; }
+  @media (max-width: 760px) {
+    .empty { max-width: 550px; }
+    header, .empty header { grid-template-columns: 1fr; gap: 30px; }
+    .sky-illustration { max-width: 400px; justify-self: center; }
+    .archive:not(.empty) .sky-illustration { display: none; }
   }
 </style>

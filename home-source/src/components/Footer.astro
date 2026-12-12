@@ -1,0 +1,64 @@
+---
+import { base, contact } from '../lib/club';
+import Arrow from './Arrow.astro';
+const home = Astro.url.pathname === base;
+---
+<footer id="contact" tabindex="-1">
+  <div class:list={['wrap', { home }]}>
+    <span class="credit">© AstroCademiX</span>
+    <div class="email">
+      <a href={'mailto:' + contact}>{contact}</a>
+      <button hidden type="button" data-email={contact} aria-label="Copy email address" title="Copy email address">
+        <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true">
+          <rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H5"/>
+        </svg>
+      </button>
+      <span role="status"></span>
+    </div>
+    {!home && <a href="#top" class="text-link">Back to top <Arrow direction="up" /></a>}
+  </div>
+</footer>
+
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('[data-email]')!;
+  const status = copy.nextElementSibling!;
+  let timer: number;
+  if (navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(copy.dataset.email!);
+        status.textContent = 'Email copied';
+      } catch {
+        status.textContent = 'Select the email address to copy it.';
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => status.textContent = '', 2800);
+    });
+  }
+</script>
+
+
+<style>
+  footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); }
+  .wrap { display: flex; align-items: center; padding-block: 26px; gap: 30px; }
+  .email { display: flex; position: relative; align-items: center; }
+  .home { justify-content: space-between; }
+  .home .email { margin-right: -12px; }
+  .email a { display: inline-flex; min-height: 44px; align-items: center; color: var(--ink); }
+  footer:target .email a, .email a:hover, .text-link:hover, button:hover { color: var(--accent); }
+  footer:target .email a { text-decoration: underline; text-underline-offset: 4px; }
+  button { height: 44px; width: 44px; }
+  button svg { display: block; width: 16px; height: 16px; margin: auto; }
+  [role=status] { position: absolute; top: 100%; left: 0; color: var(--accent); font-size: 14px; }
+  .text-link { margin-left: auto; font-size: inherit; color: inherit; gap: 7px; }
+  @media (max-width: 640px) {
+    .wrap { display: grid; grid-template-columns: auto 1fr; gap: 0; padding-block: 18px 24px; }
+    .home { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+    .email { grid-area: 2 / 1 / 3 / 3; }
+    .text-link { gap: 3px; }
+  }
+  @media (max-width: 445px) {
+    .home { flex-direction: column; align-items: flex-start; }
+  }
+</style>

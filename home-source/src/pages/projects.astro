@@ -1,137 +1,30 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ThreeBackground from '../components/ThreeBackground.astro';
-import Navigation from '../components/Navigation.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import { base, hasProjects } from '../lib/club';
+import '../styles/collections.css';
 
-const allProjects = await getCollection('projects');
-const featuredProjects = allProjects.filter(p => p.data.featured);
-const otherProjects = allProjects.filter(p => !p.data.featured);
+const projects = hasProjects ? (await getCollection('projects')).sort(
+  (a, b) => Number(b.data.featured) - Number(a.data.featured)
+) : [];
 ---
 
-<BaseLayout
-  title="AstroCademiX"
-  description="Projects and experiments from AstroCademiX"
->
-  <ThreeBackground />
-  <Navigation />
-
-  <main class="projects-page">
-    <div class="container">
-      <header class="projects-header">
-        <h1 class="page-title">Projects</h1>
-        <p class="page-subtitle">
-          Research tools and experiments from our community
-        </p>
-      </header>
-
-      {allProjects.length === 0 && <p class="empty-state">Projects will appear here as the team shares them.</p>}
-
-      {featuredProjects.length > 0 && (
-        <section class="featured-section">
-          <h2 class="section-title">Featured Projects</h2>
-          <div class="projects-grid featured-grid">
-            {featuredProjects.map((project) => (
-              <ProjectCard
-                title={project.data.title}
-                description={project.data.description}
-                image={project.data.image}
-                link={project.data.link}
-                github={project.data.github}
-                tags={project.data.tags}
-                featured={true}
-              />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {otherProjects.length > 0 && (
-        <section class="other-projects">
-          <h2 class="section-title">Other Projects</h2>
-          <div class="projects-grid">
-            {otherProjects.map((project) => (
-              <ProjectCard
-                title={project.data.title}
-                description={project.data.description}
-                image={project.data.image}
-                link={project.data.link}
-                github={project.data.github}
-                tags={project.data.tags}
-              />
-            ))}
-          </div>
-        </section>
-      )}
-    </div>
-  </main>
+<BaseLayout title="Projects | AstroCademiX" description="Research tools and experiments from AstroCademiX.">
+  <section class="wrap subpage archive">
+    <h1>Projects</h1>
+    {projects.length ? (
+      <>
+        <p class="lead">Research tools and experiments from our members.</p>
+        <div class="archive-list">
+          {projects.map(project => <ProjectCard project={project} />)}
+        </div>
+      </>
+    ) : (
+      <>
+        <p class="lead">We haven’t listed any projects yet.</p>
+        <a class="button" href={base + 'blog/'}>Read the blog <span aria-hidden="true">→</span></a>
+      </>
+    )}
+  </section>
 </BaseLayout>
-
-<style>
-  .projects-page {
-    min-height: 100vh;
-    padding: calc(var(--nav-height) + 2rem) 2rem 5rem;
-  }
-
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .empty-state { text-align: center; color: var(--color-text-dim); line-height: 1.7; }
-
-  .projects-header {
-    text-align: center;
-    margin-bottom: 3rem;
-  }
-
-  .page-title {
-    font-family: var(--font-heading);
-    font-size: clamp(2.5rem, 8vw, 4rem);
-    font-weight: 700;
-    margin-bottom: 0.75rem;
-    color: var(--color-text);
-  }
-
-  .page-subtitle {
-    font-size: 1.1rem;
-    color: var(--color-text-dim);
-    max-width: 500px;
-    margin: 0 auto;
-  }
-
-  .featured-section,
-  .other-projects {
-    margin-bottom: 4rem;
-  }
-
-  .section-title {
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-    color: var(--color-primary);
-  }
-
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .featured-grid {
-    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-  }
-
-  @media (max-width: 768px) {
-    .projects-page {
-      padding-top: calc(var(--nav-height) + 1rem);
-    }
-
-    .projects-grid,
-    .featured-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

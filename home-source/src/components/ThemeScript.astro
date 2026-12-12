@@ -1,0 +1,45 @@
+<!-- Run before the first paint, including when opening a deep link. -->
+<script is:inline>
+  (() => {
+    const key = 'astrocademix-theme';
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const root = document.documentElement;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    let choice;
+    let button;
+
+    function apply() {
+      const dark = choice === 'dark' || (choice !== 'light' && system.matches);
+      root.dataset.theme = dark ? 'dark' : 'light';
+      meta.content = dark ? '#10101b' : '#ffffff';
+      if (button) {
+        const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        button.setAttribute('aria-label', label);
+        button.title = label;
+      }
+    }
+
+    function sync() {
+      try { choice = localStorage.getItem(key); } catch { /* Storage is optional. */ }
+      apply();
+    }
+
+    sync();
+    system.addEventListener('change', apply);
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) sync();
+    });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) sync();
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+      button = document.querySelector('.theme-toggle');
+      apply();
+      button.addEventListener('click', () => {
+        choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        apply();
+        try { localStorage.setItem(key, choice); } catch { /* Keep the current page usable. */ }
+      });
+    });
+  })();
+</script>

@@ -1,84 +1,33 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Navigation from '../components/Navigation.astro';
 import MemberCard from '../components/MemberCard.astro';
-import { getCollection } from 'astro:content';
+import { getMembers } from '../lib/club';
 
-const members = (await getCollection('members')).sort(
-  (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999)
-);
+const members = await getMembers();
 ---
-
-<BaseLayout title="Members">
-  <Navigation />
-
-  <main class="members-page">
-    <section class="members-hero">
-      <h1 class="members-title">Members</h1>
-      <p class="members-subtitle">
-        Meet the people behind AstroCademiX.
-      </p>
-    </section>
-
-    <section class="members-section">
-      <div class="members-grid">
-        {members.map((member) => (
-          <MemberCard member={member} />
-        ))}
-      </div>
-    </section>
-  </main>
+<BaseLayout
+  title="Members | AstroCademiX"
+  description="Meet the people behind AstroCademiX and find their research interests, affiliations and personal pages."
+>
+  <section class="wrap subpage" aria-labelledby="members-title">
+    <h1 id="members-title">Members</h1>
+    <div class="members-grid">
+      {members.map(member => <MemberCard member={member} />)}
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .members-page {
-    min-height: 100vh;
-    padding: calc(var(--nav-height) + 2rem) 2rem 5rem;
-  }
-
-  .members-hero {
-    max-width: 900px;
-    margin: 0 auto 2.75rem;
-    text-align: center;
-  }
-
-  .members-title {
-    font-family: var(--font-heading);
-    font-size: clamp(2.5rem, 8vw, 4rem);
-    font-weight: 700;
-    margin-bottom: 0.85rem;
-    color: var(--color-text);
-  }
-
-  .members-subtitle {
-    font-size: 1.05rem;
-    color: var(--color-text-dim);
-    max-width: 560px;
-    margin: 0 auto;
-    line-height: 1.8;
-  }
-
-  .members-section {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
   .members-grid {
+    margin-top: clamp(28px, 3.1vw, 46px);
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 1.6rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 1.7vw, 26px);
   }
-
-  @media (max-width: 768px) {
-    .members-page {
-      padding-top: calc(var(--nav-height) + 1rem);
-      padding-left: 1rem;
-      padding-right: 1rem;
-    }
-
-    .members-grid {
-      grid-template-columns: 1fr;
-      gap: 1.2rem;
-    }
+  @media (max-width: 1130px) {
+    .members-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 715px) {
+    .members-grid { grid-template-columns: 1fr; }
   }
 </style>
